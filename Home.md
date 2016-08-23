@@ -1,5 +1,3 @@
-Welcome to the GridGen wiki!
-
 # Basic principles 
 
 The finite elements/volumes are defined as irregular hexahedral cells. A hexahedron is defined by its eight corner nodes. Therefore, the position of such an element is completely known by the coordinates of the corner nodes. For this to be in
