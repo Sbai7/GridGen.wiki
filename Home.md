@@ -56,19 +56,20 @@ The next lines contain information about fixed *z* coordinates. First the layer 
 
 For example, consider the data file given below:
 
-| Example of a data file <project>.grd |
-| ------------- |
-| First line title           |
-| Demonstration problem      |
-| Some simple situation      | 
-| 11 11 5                    |
-| 1   1    0.    0.   0      |
-| 11  1 1000.    0.   0      |
-| 11 11 1000. 1000.   0      |
-| 1  11    0. 1000.   0      |
-| 1   1    0.    0.   0      |
-| LAYER 1                    |
-| 500.   500.   50.          |
-| LAYER 5                    |
-| 500.   500.   10.          |
+```
+First line title         
+Demonstration problem     
+Some simple situation      
+11 11 5                    
+1   1    0.    0.   0
+11  1 1000.    0.   0
+11 11 1000. 1000.   0
+1  11    0. 1000.   0
+1   1    0.    0.   0
+LAYER 1
+500.   500.   50.
+LAYER 5
+500.   500.   10.
+```
+
 
