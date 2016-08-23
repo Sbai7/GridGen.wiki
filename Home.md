@@ -93,4 +93,30 @@ Number of elements   : 400
 Number of soil types : 0
 ``` 
 
+The file lists the titles that define the problem, the total number of nodes (*nn* = *ni* × *nj* × *nl*) and the dimensions of the grid (*ni*, *nj*, *nl*), the total number of elements (*ne* = *(ni − 1)* × *(nj − 1)* × *(nl − 1)*), the total number of soil types, which in the virgin version is zero (no soil types have been defined yet).
+
+## Grid output file: *filename*.fem (virgin)
+
+The generated grid is stored in a text data file called *filename*.fem. A free text file format is chosen because of reading and writing friendliness and platform portability. The file will be automatically processed by [GwMove](https://github.com/sbai7/GwMove), whenever necessary. 
+
+The data on *filename*.fem consists of a list of nodes with their coordinates, and a list of the cells with their corner nodes, ordered in the expected direction as discussed previously. In addition for each element an integer code is specified, which for the time being is put to zero. Lateron this code will be used to identify the type of soil for each element. Hence, *filename*.fem contains the following data:
+
+```
+(x(i), y(i), z(i), i=1, nn)
+(node(i,j), j=1, 8), kg(i), i=1, ne)
+```
+
+where:
+
+* *x*(*i*), *y*(*i*), *z*(*i*) are respectively *x*, *y* and *z* coordinates of node *i*;
+* nn is the total number of nodes;
+* *node*(*i*,*j*) : 8 nodal numbers, that correspond to the corner nodes of element *i*, given in the correct order;
+* *kg*(*i*) : code for each element;
+*  *ne*: total number of elements.
+
+Notice that the coordinates are real values, while all other parameters are integers. Also notice, that the nodes and elements are listed in sequential order, one by one, without reference to the structure of the grid. This ordering is achieved as follows. The list starts with the first node with indexes (1,1,1) and proceeds along the columns along increasing *i*-index, when reaching the end of a column, the next row is taken, i.e increasing the *j*-index by one; when arriving at the last node of the last row, this is the last node of the first layer, the next layer is considered, and so on. The last node has number *nn* = *ni* × *nj* × *nl*.
+
+The ordering of the elements is done in a similar fashion, first along the columns, than along the rows, and finally along the layers. Notice that the number of elements along the columns is *ni − 1*, along the rows *nj − 1*, and along the layers *nl − 1*, such that the total number of elements is *ne* = *(ni − 1)* × *(nj − 1)* × *(nl − 1)*.
+
+The code for each element, *kg*(*i*), is used lateron as a soil type information. At this stage all these numbers are equal to zero. 
 
