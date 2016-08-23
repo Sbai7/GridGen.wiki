@@ -56,7 +56,7 @@ The next lines contain information about fixed *z* coordinates. First the layer 
 
 For example, consider the data file given below:
 
-| Example of a data file *<project>.grd* |
+| Example of a data file *<<project>>.grd* |
 | ------------- |
 | First line title           |
 | Demonstration problem      |
