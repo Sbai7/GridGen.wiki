@@ -16,7 +16,7 @@ The fact that structured grids are less adaptable to real physical space dimensi
 
 It is further assumed that projections of all elements into a horizontal plane coincide with each other, and lead to a cubiform draughtboard structure, with rows *i* and columns *j*. In the horizontal plane quadrilateral elements can be distinguished such that all rows contain the same number of elements , *ni−1*, and each column contains *nj−1* number of elements. This implies that x and y coordinates are independent of the layer number *l*. 
 
-# Grid Generation Guidelines 
+# Grid Generation Technique
 
 Each node is defined by an *i*-index, a *j*-index and a *l*-index, indicating respectively, the column, row and layer containing the node. The coordinates of a node are denoted by *x(i, j)*, *y(i, j)* and *z(i, j, l)*. Notice that the *x* and *y* coordinates are independent of the vertical position. 
 
