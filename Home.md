@@ -42,3 +42,31 @@ It is also recommended to satisfy some requirements on the shape of the elements
 
 The second part of the grid generation involves the *z* coordinates of the nodes. This is done in the following way. For any layer, the user can specify a number of points with *x*, *y* and *z* coordinates. The program uses an inverse distance interpolator to fix the z-values of all the nodes in that specific layer. For the remaining layers, the z-coordinates are linearly interpolated between fixed upper and lower layers. This technique only works when at least the top and base layers have been specified by the user. 
 
+# Grid data input file: *<project>.grd* description 
+
+The input for the mesh generator has to be specified by the user in the file *<project>.grd*. This is a text file containing all information for fixing and calculating nodal coordinates. The data must be entered separated by blanks or commas in a sequence as explained below.
+
+There are first three lines of titles or comments that will be used for identification of the active study. 
+
+On the fourth line, the number of columns, rows and layers is specified, i.e. *ni*, *nj* and *nl*.
+
+On the next lines information concerning fixed *x* and *y* coordinates is given. Each line contains an index *i*, index *j*, coordinate *x(i, j)*, and coordinate *y(i, j)*, followed by *0* or *1*. The zero implies that we are dealing with an individual fixed node, while the one means that the node is a starting point of a line segment, for which the end point is the node given on the next line. In this way, different line segments can be joined together. Obviously the last line should finish with a zero.
+
+The next lines contain information about fixed *z* coordinates. First the layer number should be given for which *z* values will be specified. This is done with the statement **LAYER** followed by the number of the considered layer. On next lines, *x*, *y*, and *z* coordinates are given, one set on each line. This is repeated for every layer for which *z* coordinates are specified. The sequence should be in increasing layer number, this is from top to bottom.
+
+For example, consider the data file given below:
+
+| Example                    |
+| Demonstration problem      |
+| Some simple situation      | 
+| 11 11 5                    |
+| 1   1    0.    0.   0      |
+| 11  1 1000.    0.   0      |
+| 11 11 1000. 1000.   0      |
+| 1  11    0. 1000.   0      |
+| 1   1    0.    0.   0      |
+| LAYER 1                    |
+| 500.   500.   50.          |
+| LAYER 5                    |
+| 500.   500.   10.          |
+
