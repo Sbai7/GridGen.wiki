@@ -33,3 +33,14 @@ The rule for identifying intermediate nodes is as follows:
 For instance between nodes (4,5) and (4,9) there are 3 intermediate nodes (4,6), (4,7) and (4,8); between (4,5) and (5,9) there are no in-between points, between (4,5) and (6,9) there is one node (5,7), between (4,5) and (8,9) there are 3 nodes (5,6), (6,7) and (7,8), etc.
 
 The grid generator takes these rules into consideration, and will fix the positions of all intermediate nodes accordingly. For all nodes for which the coordinates have not been specified, the program will calculate the coordinates by means of a Laplace interpolation. This technique involves iterative updating of the nodal positions with following equations: 
+
+The iteration is stopped after differences in positions become smaller than a tolerance specified in the program. The result of the Laplace interpolator is that nodes are as much as possible evenly distributed between the nodes fixed by the user.
+
+For nodes on the boundary, the equations are modified by excluding interior nodes. For instance for node *(i, 1)* the interpolation equations become:
+
+This makes that the boundary is completely determined by an envelope of straight lines drawn along fixed boundary nodes. For instance, if only the four corner nodes are fixed, the grid boundaries will consist of the quadrilateral, defined by these four points. It is recommended that, as much as possible, boundary node coordinates are fixed in order to prevent unexpected mesh arrangements. However, there is always a trade-off between accuracy and mesh density, and this is free to decide by the user.
+
+It is also recommended to satisfy some requirements on the shape of the elements. In general, the elements should as *equiangular* as possible, e.g. regular hexahedra. Highly distorted elements, e.g. long, thin quadrilaterals, can lead to numerical stability problems caused by round-off errors. In addition the convergence properties of the finite element method are proved in the limit of small element size only if the maximum angle in an element is bounded away from π. These requirements are modified for boundary layers, where highly stretched elements are desired and the finite element formulation allows to them. Even in this case this property is required. 
+
+The second part of the grid generation involves the *z* coordinates of the nodes. This is done in the following way. For any layer, the user can specify a number of points with *x*, *y* and *z* coordinates. The program uses an inverse distance interpolator to fix the z-values of all the nodes in that specific layer. For the remaining layers, the z-coordinates are linearly interpolated between fixed upper and lower layers. This technique only works when at least the top and base layers have been specified by the user. 
+
