@@ -42,9 +42,13 @@ It is also recommended to satisfy some requirements on the shape of the elements
 
 The second part of the grid generation involves the *z* coordinates of the nodes. This is done in the following way. For any layer, the user can specify a number of points with *x*, *y* and *z* coordinates. The program uses an inverse distance interpolator to fix the z-values of all the nodes in that specific layer. For the remaining layers, the z-coordinates are linearly interpolated between fixed upper and lower layers. This technique only works when at least the top and base layers have been specified by the user. 
 
-# Grid data input file: *<project>.grd* description 
+# Input/output files 
 
-The input for the mesh generator has to be specified by the user in the file *<project>.grd*. This is a text file containing all information for fixing and calculating nodal coordinates. The data must be entered separated by blanks or commas in a sequence as explained below.
+GridGen uses the information specified in the data file <filename>.grd as explained in the next paragraph. GridGen produces two output files: *filename*.dat, *filename*.fem, and *filename*.plt. The data file *filename*.dat is a text file with basic information on the considered problem. The data file *filename*.fem is a text file containing all the information about the finite element mesh. Finally, *filename*.plt is equivalent to the previous one especially formatted for mesh visualization by [Tecplot](http://www.tecplot.com) or [Paraview](http://www.paraview.org) software.
+
+## Grid data input file: *project*.grd description 
+
+The input for the mesh generator has to be specified by the user in the file *project*.grd. This is a text file containing all information for fixing and calculating nodal coordinates. The data must be entered separated by blanks or commas in a sequence as explained below.
 
 There are first three lines of titles or comments that will be used for identification of the active study. 
 
@@ -71,5 +75,22 @@ LAYER 1
 LAYER 5
 500.   500.   10.
 ```
+
+It defines an 11 by 11 nodal grid in the horizontal plane with 5 layers vertically. The mesh forms a square of 1000m in the horizontal plane. The top plane is at an elevation of 50m, while the bottom plane is at an elevation of 10m. With this information the grid generator will construct a 11 × 11 × 5 nodal grid (or 10 × 10 × 4 cells), with the nodes nicely distributed at equal distances of 100m in the horizontal plane, and with 10m intervals in the vertical direction.
+
+## Data file: *project*.dat description 
+
+Data file *filename*.dat is a text file created automatically by GridGen. This is a virgin version. It contains basic information about the problem case study, and will be used by other simulators such as [GwMove](https://github.com/Sbai7/GwMove). It contains the titles, number of nodes and cells, and number of columns, rows and layers of the finite element grid. Lateron other data will be edited by the user for running other software.
+
+The virgin version of *filename*.dat that would result from the previous grid generation sample is shown below:
+
+```
+Title 1              : First line title
+Title 2              : Demonstration problem
+Title 3              : Some simple situation
+Number of nodes      : 605    11    11    5
+Number of elements   : 400
+Number of soil types : 0
+``` 
 
 
